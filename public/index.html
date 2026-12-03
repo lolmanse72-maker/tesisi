@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru" data-theme="ember">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#10100e">
+  <meta name="description" content="Zerno — учебный Linux-терминал с виртуальной файловой системой, историей и автодополнением.">
+  <title>Zerno — Linux-терминал</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="mast">
+      <div class="brand"><span class="mark" aria-hidden="true">&gt;_</span><div><h1>Zerno<span>.</span></h1><p>Веб-терминал Linux</p></div></div>
+      <button class="settings" id="open-settings" type="button"><span aria-hidden="true">⚙</span> Настройки</button>
+    </header>
+    <main class="workspace">
+      <aside class="sidebar" aria-label="Справка">
+        <p class="eyebrow">01 / НАЧАЛО</p>
+        <h2>Linux в браузере.</h2>
+        <p class="muted">Практикуй команды в виртуальной папке. Файлы телефона не затрагиваются.</p>
+        <div class="divider"></div>
+        <p class="eyebrow">БЫСТРЫЕ КОМАНДЫ</p>
+        <div class="examples">
+          <button type="button" data-example="help"><code>help</code><span>Справка</span></button>
+          <button type="button" data-example="ls -la"><code>ls -la</code><span>Файлы</span></button>
+          <button type="button" data-example="pwd"><code>pwd</code><span>Текущая папка</span></button>
+          <button type="button" data-example="history"><code>history</code><span>История</span></button>
+        </div>
+        <p class="tip"><kbd>Tab</kbd> дополняет команду или путь.<br><kbd>↑</kbd> и <kbd>↓</kbd> открывают историю.</p>
+      </aside>
+      <section class="terminal" aria-label="Терминал">
+        <div class="titlebar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="window-title">zerno <b aria-hidden="true">/</b> terminal</span>
+          <code id="path" title="Текущая папка">~</code>
+        </div>
+        <div class="screen" id="screen" role="region" aria-label="Вывод терминала" tabindex="0">
+          <div class="welcome"><span class="eyebrow">LOCAL SHELL / 01</span><p>Терминал готов.</p><span class="muted">Введи <button type="button" class="inline-command" data-example="help">help</button>, чтобы увидеть команды.</span></div>
+          <div id="output" role="log" aria-label="Ответы команд" aria-live="polite"></div>
+        </div>
+        <div class="compose">
+          <div id="completion" class="completion" hidden role="status"></div>
+          <form id="command-form" autocomplete="off">
+            <span id="prompt" aria-hidden="true">zerno:~$</span>
+            <input id="command" aria-label="Команда терминала" type="text" maxlength="4096" placeholder="Введи команду…" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="none" enterkeyhint="go">
+            <button class="run" type="submit" aria-label="Выполнить команду" title="Выполнить команду">↵</button>
+          </form>
+          <nav class="keys" aria-label="Виртуальные клавиши">
+            <button type="button" data-key="tab" title="Автодополнение">Tab</button>
+            <button type="button" data-key="up" aria-label="Предыдущая команда">↑</button>
+            <button type="button" data-key="down" aria-label="Следующая команда">↓</button>
+            <button type="button" data-key="cancel" title="Отменить ввод">Ctrl+C</button>
+            <button type="button" data-key="clear" title="Очистить экран">Ctrl+L</button>
+          </nav>
+        </div>
+      </section>
+    </main>
+    <footer><span><i aria-hidden="true"></i> <span id="storage-status">Локальный сеанс</span></span><span>Симулятор · без доступа к системе</span></footer>
+  </div>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">02 / ИНТЕРФЕЙС</p><h2 id="settings-title">Настройки</h2></div><button type="submit" class="close" aria-label="Закрыть настройки">×</button></div>
+      <label for="theme">Цветовая тема</label>
+      <select id="theme"><option value="ember">Уголь</option><option value="phosphor">Фосфор</option><option value="midnight">Полночь</option><option value="paper">Бумага</option></select>
+      <label for="font-size">Размер текста: <output id="font-value" for="font-size">16</output> px</label>
+      <input type="range" id="font-size" min="14" max="22" step="1" value="16">
+      <button class="done" type="submit">Готово</button>
+    </form>
+  </dialog>
+  <noscript>Для работы терминала включи JavaScript.</noscript>
+</body>
+</html>

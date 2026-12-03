@@ -1,0 +1,11 @@
+{
+  "name": "linux-web-terminal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A mobile-friendly Linux shell simulator with a local virtual filesystem.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test"
+  }
+}
